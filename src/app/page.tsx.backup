@@ -1,0 +1,375 @@
+'use client';
+
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import DotGrid from "@/components/ui/reactbits/DotGrid";
+import FadeContent from "@/components/ui/reactbits/FadeContent";
+import Magnet from "@/components/ui/reactbits/Magnet";
+import CountUp from "@/components/ui/reactbits/CountUp";
+import GlareHover from "@/components/ui/reactbits/GlareHover";
+
+export default function Home() {
+  return (
+    <div className="relative min-h-screen">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-glass bg-background/80 border-b border-border">
+        <div className="max-w-7xl mx-auto px-24 py-16 flex items-center justify-between">
+          <div className="flex items-center gap-8">
+            <h1 className="text-xl font-semibold text-gradient-arbitrum">Sleman</h1>
+          </div>
+          <div className="flex items-center gap-16">
+            <Link href="/app" className="text-sm text-foreground hover:text-primary transition-colors">
+              App
+            </Link>
+            <Link href="/app/analytics" className="text-sm text-foreground hover:text-primary transition-colors">
+              Analytics
+            </Link>
+            <Magnet magnetStrength={3} padding={60}>
+              <Link href="/app">
+                <Button size="default" variant="arbitrum">
+                  Launch App
+                </Button>
+              </Link>
+            </Magnet>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative pt-160 pb-96 px-24 overflow-hidden min-h-screen flex items-center">
+        {/* DotGrid Background */}
+        <DotGrid
+          dotSize={2}
+          gap={40}
+          baseColor="#12AAFF"
+          activeColor="#00D4FF"
+          proximity={120}
+          className="absolute inset-0 opacity-30"
+        />
+
+        {/* Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-arbitrum opacity-10" />
+
+        {/* Hero Content */}
+        <FadeContent className="relative z-10 max-w-5xl mx-auto text-center w-full">
+          <h1 className="text-6xl md:text-7xl font-bold text-white mb-24 leading-tight">
+            Decentralized Lending on{' '}
+            <span className="text-gradient-arbitrum">Arbitrum</span>
+          </h1>
+
+          <p className="text-xl md:text-2xl text-white/80 max-w-3xl mx-auto mb-48 leading-relaxed">
+            Supply collateral, borrow assets, and earn yield with institutional-grade security and efficiency.
+          </p>
+
+          <div className="flex flex-wrap gap-20 justify-center">
+            <Magnet magnetStrength={3} padding={80}>
+              <Link href="/app">
+                <Button size="xl" variant="arbitrum" className="group">
+                  Start Lending
+                  <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                  <div className="cta-glow" />
+                </Button>
+              </Link>
+            </Magnet>
+            <Magnet magnetStrength={3} padding={80}>
+              <a href="https://github.com/sleman-protocol" target="_blank" rel="noopener noreferrer">
+                <Button size="xl" variant="outline">
+                  Documentation
+                </Button>
+              </a>
+            </Magnet>
+          </div>
+
+          {/* Stats Bar */}
+          <div className="max-w-4xl mx-auto mt-96 grid grid-cols-1 md:grid-cols-3 gap-32">
+            <GlareHover className="!bg-card/50 backdrop-blur-sm !border-border/50">
+              <div className="p-24 text-center">
+                <div className="text-4xl font-bold font-mono text-[#12AAFF] mb-8">
+                  $<CountUp to={0} duration={2} />M
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  Total Value Locked
+                </div>
+              </div>
+            </GlareHover>
+            <GlareHover className="!bg-card/50 backdrop-blur-sm !border-border/50">
+              <div className="p-24 text-center">
+                <div className="text-4xl font-bold font-mono text-[#12AAFF] mb-8">
+                  <CountUp to={0} duration={2} />
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  Active Positions
+                </div>
+              </div>
+            </GlareHover>
+            <GlareHover className="!bg-card/50 backdrop-blur-sm !border-border/50">
+              <div className="p-24 text-center">
+                <div className="text-4xl font-bold font-mono text-[#12AAFF] mb-8">
+                  <CountUp to={0} duration={2} />%
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  Average APY
+                </div>
+              </div>
+            </GlareHover>
+          </div>
+        </FadeContent>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-96 px-24 bg-background">
+        <div className="max-w-6xl mx-auto">
+          <FadeContent>
+            <div className="text-center mb-64">
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-16">
+                Why Choose Sleman?
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Professional DeFi lending with institutional-grade security and efficiency
+              </p>
+            </div>
+          </FadeContent>
+
+          <FadeContent>
+            <div className="grid md:grid-cols-3 gap-32">
+              {/* Feature 1 */}
+              <GlareHover className="!bg-card !border-border">
+                <div className="p-32">
+                  <div className="text-5xl mb-24">🔒</div>
+                  <h3 className="text-xl font-semibold text-white mb-16">
+                    Secure & Audited
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Smart contracts built with security-first principles, following battle-tested patterns.
+                  </p>
+                </div>
+              </GlareHover>
+
+              {/* Feature 2 */}
+              <GlareHover className="!bg-card !border-border">
+                <div className="p-32">
+                  <div className="text-5xl mb-24">⚡</div>
+                  <h3 className="text-xl font-semibold text-white mb-16">
+                    Fast & Efficient
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Built on Arbitrum for low gas costs and instant transaction finality.
+                  </p>
+                </div>
+              </GlareHover>
+
+              {/* Feature 3 */}
+              <GlareHover className="!bg-card !border-border">
+                <div className="p-32">
+                  <div className="text-5xl mb-24">📊</div>
+                  <h3 className="text-xl font-semibold text-white mb-16">
+                    Transparent Analytics
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Real-time data indexing with comprehensive analytics dashboard for informed decisions.
+                  </p>
+                </div>
+              </GlareHover>
+            </div>
+          </FadeContent>
+        </div>
+      </section>
+
+      {/* How It Works Section */}
+      <section className="py-96 px-24">
+        <div className="max-w-6xl mx-auto">
+          <FadeContent>
+            <div className="text-center mb-64">
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-16">
+                How It Works
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Simple steps to start earning or borrowing
+              </p>
+            </div>
+          </FadeContent>
+
+          <FadeContent>
+            <div className="grid md:grid-cols-2 gap-48">
+              {/* Supply Flow */}
+              <GlareHover className="!bg-card !border-border">
+                <div className="p-40">
+                  <h3 className="text-2xl font-semibold text-white mb-32">
+                    For Lenders
+                  </h3>
+                  <div className="space-y-24">
+                    <div className="flex gap-16">
+                      <div className="flex-shrink-0 w-40 h-40 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center text-primary font-bold text-lg">
+                        1
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-white mb-8">Supply Liquidity</h4>
+                        <p className="text-sm text-muted-foreground">
+                          Deposit USDC into lending pools
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex gap-16">
+                      <div className="flex-shrink-0 w-40 h-40 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center text-primary font-bold text-lg">
+                        2
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-white mb-8">Earn Interest</h4>
+                        <p className="text-sm text-muted-foreground">
+                          Automatically accrue interest from borrowers
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex gap-16">
+                      <div className="flex-shrink-0 w-40 h-40 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center text-primary font-bold text-lg">
+                        3
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-white mb-8">Withdraw Anytime</h4>
+                        <p className="text-sm text-muted-foreground">
+                          Access your funds whenever you need
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </GlareHover>
+
+              {/* Borrow Flow */}
+              <GlareHover className="!bg-card !border-border">
+                <div className="p-40">
+                  <h3 className="text-2xl font-semibold text-white mb-32">
+                    For Borrowers
+                  </h3>
+                  <div className="space-y-24">
+                    <div className="flex gap-16">
+                      <div className="flex-shrink-0 w-40 h-40 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center text-primary font-bold text-lg">
+                        1
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-white mb-8">Supply Collateral</h4>
+                        <p className="text-sm text-muted-foreground">
+                          Deposit WETH or WBTC as collateral
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex gap-16">
+                      <div className="flex-shrink-0 w-40 h-40 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center text-primary font-bold text-lg">
+                        2
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-white mb-8">Borrow Assets</h4>
+                        <p className="text-sm text-muted-foreground">
+                          Borrow up to 85% of collateral value
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex gap-16">
+                      <div className="flex-shrink-0 w-40 h-40 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center text-primary font-bold text-lg">
+                        3
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-white mb-8">Maintain Health</h4>
+                        <p className="text-sm text-muted-foreground">
+                          Keep health factor above 1.0 to avoid liquidation
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </GlareHover>
+            </div>
+          </FadeContent>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-96 px-24 border-t border-border">
+        <FadeContent>
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-24">
+              Ready to Get Started?
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-48">
+              Connect your wallet and start lending or borrowing in minutes
+            </p>
+            <Magnet magnetStrength={3} padding={80}>
+              <Link href="/app">
+                <Button size="xl" variant="arbitrum" className="group">
+                  Launch Application
+                  <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                  <div className="cta-glow" />
+                </Button>
+              </Link>
+            </Magnet>
+          </div>
+        </FadeContent>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-border py-48 px-24 bg-background">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-48 mb-48">
+            <div>
+              <h3 className="text-lg font-semibold text-gradient-arbitrum mb-16">Sleman</h3>
+              <p className="text-sm text-muted-foreground">
+                Decentralized lending protocol on Arbitrum Sepolia
+              </p>
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold text-white mb-16">Protocol</h4>
+              <ul className="space-y-12">
+                <li>
+                  <Link href="/app" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                    App
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/app/analytics" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                    Analytics
+                  </Link>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold text-white mb-16">Resources</h4>
+              <ul className="space-y-12">
+                <li>
+                  <a href="https://github.com/sleman-protocol" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a href="https://docs.sleman.finance" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                    Documentation
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold text-white mb-16">Community</h4>
+              <ul className="space-y-12">
+                <li>
+                  <a href="https://twitter.com/sleman" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                    Twitter
+                  </a>
+                </li>
+                <li>
+                  <a href="https://discord.gg/sleman" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                    Discord
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div className="pt-32 border-t border-border text-center">
+            <p className="text-sm text-muted-foreground">
+              © 2025 Sleman Protocol. Built with Next.js on Arbitrum Sepolia.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
